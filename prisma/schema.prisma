@@ -1,0 +1,66 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String        @id @default(cuid())
+  name         String?
+  email        String        @unique
+  passwordHash String
+  transactions Transaction[]
+  goals        SavingsGoal[]
+  createdAt    DateTime      @default(now())
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+}
+
+enum Category {
+  HOUSING
+  FOOD
+  TRANSPORT
+  UTILITIES
+  ENTERTAINMENT
+  HEALTH
+  SHOPPING
+  EDUCATION
+  SALARY
+  FREELANCE
+  OTHER_INCOME
+  OTHER
+}
+
+model Transaction {
+  id          String          @id @default(cuid())
+  userId      String
+  user        User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type        TransactionType
+  category    Category
+  amount      Decimal         @db.Decimal(10, 2)
+  description String
+  date        DateTime
+  createdAt   DateTime        @default(now())
+
+  @@index([userId, date])
+}
+
+model SavingsGoal {
+  id            String    @id @default(cuid())
+  userId        String
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name          String
+  targetAmount  Decimal   @db.Decimal(10, 2)
+  currentAmount Decimal   @default(0) @db.Decimal(10, 2)
+  targetDate    DateTime?
+  createdAt     DateTime  @default(now())
+}
