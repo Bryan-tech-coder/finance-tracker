@@ -1,6 +1,16 @@
 # Finance Tracker
 
+![Next.js](https://img.shields.io/badge/Next.js_16-000000?logo=next.js&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-2D3748?logo=prisma&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+![Recharts](https://img.shields.io/badge/Recharts-8884d8?logo=chartdotjs&logoColor=white)
+![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?logo=vercel&logoColor=white)
+
 A personal finance dashboard: log income and expenses, import transactions from a bank CSV, see spending broken down by category and income vs. expenses over time, and track savings goals with progress bars.
+
+**Live demo:** [finance-tracker-rust-sigma.vercel.app](https://finance-tracker-rust-sigma.vercel.app)
 
 ## Features
 
@@ -84,3 +94,8 @@ Deployed on [Vercel](https://vercel.com) with a [Neon](https://neon.tech) Postgr
 - Multi-currency support
 - OAuth providers (GitHub, Google)
 - Automated test suite
+
+## Author
+
+**Bryan Ramos** — Software developer student at Holberton Coding School, Puerto Rico.
+[GitHub](https://github.com/Bryan-tech-coder) · [Portfolio](https://portfolio-site-topaz-theta.vercel.app)
